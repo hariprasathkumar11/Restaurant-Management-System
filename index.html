@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuickBite – Restaurant Menu</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">🍽️ QuickBite</div>
+      <div class="cart-icon-wrap" onclick="toggleCart()">
+        🛒 Cart
+        <span class="badge" id="cartBadge">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Fresh. Fast. Delicious.</h1>
+    <p>Order your favourite meal in under 30 minutes</p>
+    <input type="text" id="searchInput" placeholder="🔍  Search dishes..." oninput="filterMenu()" />
+  </section>
+
+  <!-- MAIN LAYOUT -->
+  <main class="layout">
+
+    <!-- MENU -->
+    <section class="menu-section">
+      <h2 class="section-title">Our Menu</h2>
+      <div class="category-tabs">
+        <button class="tab active" onclick="filterCategory('All', this)">All</button>
+        <button class="tab" onclick="filterCategory('Indian', this)">🇮🇳 Indian</button>
+        <button class="tab" onclick="filterCategory('Fast Food', this)">🍔 Fast Food</button>
+        <button class="tab" onclick="filterCategory('Italian', this)">🍝 Italian</button>
+        <button class="tab" onclick="filterCategory('Chinese', this)">🥢 Chinese</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <p class="no-results" id="noResults" style="display:none;">No dishes found.</p>
+    </section>
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart-sidebar" id="cartSidebar">
+      <h2>🛒 Your Cart</h2>
+      <ul id="cartList"></ul>
+      <div class="cart-empty" id="cartEmpty">Your cart is empty 🥺</div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="total-row">
+          <span>Subtotal</span><span>₹<span id="subtotal">0</span></span>
+        </div>
+        <div class="total-row">
+          <span>Taxes (5%)</span><span>₹<span id="taxes">0</span></span>
+        </div>
+        <div class="total-row grand">
+          <span>Total</span><span>₹<span id="grandTotal">0</span></span>
+        </div>
+        <button class="btn-order" onclick="placeOrder()">Place Order</button>
+        <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-icon">🎉</div>
+      <h2>Order Placed!</h2>
+      <p>Your food is being prepared and will arrive soon.</p>
+      <div id="modalSummary"></div>
+      <button class="btn-order" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
